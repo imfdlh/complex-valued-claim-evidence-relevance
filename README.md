@@ -15,30 +15,39 @@ The app has four pages:
 | **Pair Explorer** | Select one claim–evidence pair and inspect its cosine similarity, complex value, components, and cosine, complex-plane, and polar visualizations. |
 | **Calibration** | Optimize the angular boundaries (`θ_s`, `θ_c`) with PSO; review calibration and held-out metrics, F1 across iterations, and the polar plot with the learned boundaries. |
 
+
 ## Method
 
-For claim `c` and evidence `e`, let **c** and **e** be their normalized embedding vectors. The app calculates cosine similarity, angle, radius, and complex value as follows:
+For claim `c` and evidence `e`, let **c** and **e** denote their normalized embedding vectors. The app calculates cosine similarity, angle, radius, and complex value as follows:
 
-\[
-s(c,e)=\frac{\mathbf{c}\cdot\mathbf{e}}{\|\mathbf{c}\|\,\|\mathbf{e}\|},\qquad
-\theta=\arccos(s(c,e)),\qquad r=|s(c,e)|
-\]
+```math
+s(c,e) = \frac{\mathbf{c}\cdot\mathbf{e}}
+{\|\mathbf{c}\|\,\|\mathbf{e}\|},
+\qquad
+\theta = \arccos(s(c,e)),
+\qquad
+r = |s(c,e)|
+```
 
-\[
-Z(c,e)=r e^{i\theta}=\operatorname{Re}(Z)+i\operatorname{Im}(Z)
-\]
+The complex-valued representation is:
+
+```math
+Z(c,e) = r e^{i\theta}
+= \operatorname{Re}(Z) + i\operatorname{Im}(Z)
+```
 
 The angular decision rule is:
 
-\[
-\hat{y}=\begin{cases}
-+1 & \theta\leq\theta_s\quad(\text{Supports})\\
--1 & \theta\geq\theta_c\quad(\text{Refutes})\\
-0 & \text{otherwise}\quad(\text{NEI})
+```math
+\hat{y} =
+\begin{cases}
++1 & \theta \leq \theta_s \quad (\text{Supports})\\
+-1 & \theta \geq \theta_c \quad (\text{Refutes})\\
+0 & \text{otherwise} \quad (\text{NEI})
 \end{cases}
-\]
+```
 
-PSO searches for `θ_s` and `θ_c` by maximizing Macro-F1 on the calibration split. The held-out test split is used for evaluation, not to guide the optimization.
+PSO searches for $\theta_s$ and $\theta_c$ by maximizing Macro-F1 on the calibration split. The held-out test split is used for evaluation, not to guide the optimization.
 
 ## Input data
 
