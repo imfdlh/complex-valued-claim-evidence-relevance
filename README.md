@@ -15,7 +15,6 @@ The app has four pages:
 | **Pair Explorer** | Select one claim–evidence pair and inspect its cosine similarity, complex value, components, and cosine, complex-plane, and polar visualizations. |
 | **Calibration** | Optimize the angular boundaries (`θ_s`, `θ_c`) with PSO; review calibration and held-out metrics, F1 across iterations, and the polar plot with the learned boundaries. |
 
-
 ## Method
 
 For claim `c` and evidence `e`, let **c** and **e** denote their normalized embedding vectors. The app calculates cosine similarity, angle, radius, and complex value as follows:
@@ -33,7 +32,7 @@ The complex-valued representation is:
 
 ```math
 Z(c,e) = r e^{i\theta}
-= \operatorname{Re}(Z) + i\operatorname{Im}(Z)
+= \mathrm{Re}(Z) + i\mathrm{Im}(Z)
 ```
 
 The angular decision rule is:
