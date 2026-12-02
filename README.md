@@ -130,3 +130,8 @@ Then open [http://localhost:8501](http://localhost:8501).
 ├── Dockerfile
 └── README.md
 ```
+
+## Streamlit App
+
+Access the app here:
+[https://complex-valued-claim-evidence-relevance.streamlit.app/](Streamlit App)
