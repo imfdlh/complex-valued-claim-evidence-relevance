@@ -82,6 +82,13 @@ with st.sidebar:
 
     with st.container(key="sidebar_footer"):
         st.divider()
+        
+        st.link_button(
+            "Streamlit App",
+            "https://complex-valued-claim-evidence-relevance.streamlit.app/",
+            use_container_width=True,
+        )
+
         st.link_button(
             "Article",
             "https://comengapp.unsri.ac.id/index.php/comengapp/article/view/1421",
