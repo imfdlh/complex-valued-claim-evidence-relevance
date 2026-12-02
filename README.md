@@ -134,4 +134,4 @@ Then open [http://localhost:8501](http://localhost:8501).
 ## Streamlit App
 
 Access the app here:
-[https://complex-valued-claim-evidence-relevance.streamlit.app/](Streamlit App)
+[https://complex-valued-claim-evidence-relevance.streamlit.app](Streamlit App)
