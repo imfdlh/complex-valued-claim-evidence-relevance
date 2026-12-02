@@ -17,7 +17,7 @@ Published in Computer Engineering and Applications Journal (ComEngApp).
 - Python 3.12.7
 - [Marimo](https://marimo.io/)
 - Docker
-- Dependencies: `requirements.txt`
+- Dependencies: `requirements_local.txt`
 
 ## Reproducibility
 
